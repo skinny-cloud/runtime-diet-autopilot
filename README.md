@@ -1,6 +1,6 @@
 # Claude Code Runtime Diet Autopilot
 
-**One command. Know exactly what your Claude Code setup loads before you type anything.**
+**One command. See what can weigh on your Claude Code session before you type anything.**
 
 I was on git `main`. Claude was on a three-day session branch.  
 That mistake cost 389,169 tokens at session start before I typed a real prompt.
@@ -11,7 +11,7 @@ Most of that load was invisible to me. This script makes it visible.
 
 ## What it does
 
-Scans your local Claude Code context surfaces — read-only, nothing written, nothing sent anywhere:
+Scans your local Claude Code context surfaces. It only reads them, sends nothing anywhere, and writes its report into a new folder:
 
 - `~/.claude/projects/` transcript store
 - `CLAUDE.md` files
@@ -21,33 +21,26 @@ Scans your local Claude Code context surfaces — read-only, nothing written, no
 Outputs a **Runtime Diet Card**: your visible context load, ranked by size, with a next-session hygiene rule generated for your specific setup.
 
 ```
-$ bash scripts/claude-runtime-diet-report.sh .
+$ bash scripts/claude-runtime-diet-report.sh /path/to/your/project
 
-Scanning context surfaces...
+Runtime Diet Report written to:
+  runtime-diet-report-20261224-103131
 
-~/.claude/projects/     768 MB    (~192K tokens)
-CLAUDE.md               6.9 KB    (~1.7K tokens)
-.claude/hooks/          20 hooks  (~8K tokens)
-Session branch (3d)     32 MB     (~8M tokens)  ← FAT
-
-Diet card saved → .claude/runtime-diet-card.md
+Open first:
+  my-runtime-diet-card.md
+  NEXT-SESSION-RULE.md
 ```
 
 ---
 
 ## Install
 
-No install. Download and run:
+No install. Clone it, read it, run it. You need bash and jq.
 
 ```bash
 git clone https://github.com/skinny-cloud/runtime-diet-autopilot
+cd runtime-diet-autopilot
 bash scripts/claude-runtime-diet-report.sh /path/to/your/project
-```
-
-Or one-liner:
-
-```bash
-curl -sL https://skinny.cloud/diet.sh | bash
 ```
 
 ---
@@ -59,21 +52,19 @@ curl -sL https://skinny.cloud/diet.sh | bash
 - `docs/389k-case-study.md` — the real incident: how I burned 389K tokens before typing anything
 - `docs/context-surfaces-checklist.md` — every surface that can inflate your context
 - `docs/session-hygiene-playbook.md` — `/clear`, `/compact`, fresh sessions, MCP discipline
-- `templates/runtime-diet-card.md` — your generated card (share-safe, no secrets)
+- `templates/runtime-diet-card.md` — the card to fill in. Take out project names and private paths before you share it.
 
 ---
 
 ## Privacy
 
-Read-only. Nothing leaves your machine. No account, no email, no telemetry by default.
-
-Optional: `RUNTIME_DIET_TELEMETRY=1` sends an anonymous install_id + audit-completed event. That's it.
+Read-only. Nothing leaves your machine. No account, no email, no telemetry.
 
 ---
 
 ## The receipts
 
-Across 15 active AI projects, context discipline alone cut Claude costs by **$750/month**.
+One restart, a two-word prompt, and the bill showed 389,169 cache-creation input tokens. What happened, and what I cannot prove: [docs/389k-case-study.md](docs/389k-case-study.md).
 
 The agents that win aren't the ones with the most context.  
 They're the ones that know what not to load.
