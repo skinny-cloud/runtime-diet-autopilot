@@ -2,7 +2,7 @@
 
 1. Run the audit:
    ```bash
-   bash scripts/claude-runtime-diet-report.sh .
+   bash scripts/claude-runtime-diet-report.sh /path/to/your/project
    ```
 
 2. Open `my-runtime-diet-card.md` in the new `runtime-diet-report` folder.

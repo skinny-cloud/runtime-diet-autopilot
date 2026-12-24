@@ -49,7 +49,7 @@ bash scripts/claude-runtime-diet-report.sh /path/to/your/project
 
 - `scripts/claude-runtime-diet-report.sh` — one-command report generator
 - `scripts/claude-runtime-static-baseline.sh` — read-only local baseline
-- `docs/389k-case-study.md` — the real incident: how I burned 389K tokens before typing anything
+- `docs/389k-case-study.md` — the real incident: how 389K tokens were burned before the real work began
 - `docs/context-surfaces-checklist.md` — every surface that can inflate your context
 - `docs/session-hygiene-playbook.md` — `/clear`, `/compact`, fresh sessions, MCP discipline
 - `templates/runtime-diet-card.md` — the card to fill in. Take out project names and private paths before you share it.
